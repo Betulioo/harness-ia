@@ -153,11 +153,22 @@ No escribe nada si sale bien. Claude no puede cambiar esto: es a propósito.
 ### Paso 5. Instalar el harness
 
 Si la persona técnica ya lo ha dejado preparado en el proyecto, al abrirlo en Claude (paso 7) te ofrecerá instalar
-**harness-ia**: acepta y sáltate este paso. Si no, escribe:
+**harness-ia**: acepta y sáltate este paso. Si no, pregúntale a esa persona si tu proyecto **fija la versión** (es
+decir, si pide una concreta) y cuál es.
+
+**Si la fija**, escribe esto, cambiando `0.7.0` por tu número y dejando la `v` delante:
+
+```powershell
+claude plugin marketplace add Betulioo/harness-ia@v0.7.0
+```
+
+**Si no la fija**, escribe esto otro:
 
 ```powershell
 claude plugin marketplace add Betulioo/harness-ia
 ```
+
+En los dos casos, después escribe:
 
 ```powershell
 claude plugin install harness-ia@harness-ia
@@ -297,10 +308,10 @@ Pulsa Ctrl+F y busca `Betulioo/harness-ia`:
   `v` delante: `"ref": "v0.7.0"`. Guarda y cierra.
 - **Si aparece, pero no hay ningún `"ref"` cerca**, no cambies nada y avisa a la persona técnica.
 
-Después escribe:
+Después escribe esto, con tu número y con la `v` delante:
 
 ```powershell
-claude plugin marketplace add Betulioo/harness-ia
+claude plugin marketplace add Betulioo/harness-ia@v0.7.0
 ```
 
 Y comprueba el resultado:
