@@ -20,15 +20,19 @@ nombre: son de antes de ese formato y no se renombran.
   guardián bloquea `npm pkg|install…` y `git apply|am`, etiquetas, auto-merge por herramienta, la edición de
   `~/.claude/settings*.json` y cualquier error al evaluar; `blockedTools` acepta expresiones; el fin de turno verifica
   los commits sin subir; el revisor ya no escribe
-- [x] 0.6.0 (rama `cambio/0.6.0`, sin commit): segunda auditoría de moneyball-web. Etiquetas en todas sus formas,
+- [x] 0.6.0 (publicada, PR #2 y etiqueta `v0.6.0`): segunda auditoría de moneyball-web. Etiquetas en todas sus formas,
   rutas protegidas y verificación en worktrees, mantenimiento solo desde la variable al arrancar, el fin de turno
   no deja terminar si no puede leer, `iniciar-sesion` avisa si la versión no es la fijada
-- [ ] Piloto en moneyball-web: en curso, con su propia bitácora
+- [ ] Piloto en moneyball-web: en curso, con su propia bitácora. Usa la 0.6.0 en el equipo de luis; el de rafa aún no
+  tiene el plugin
 - [ ] Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto (opción sin comandos)
 
 ## Problemas abiertos del proyecto
 
 - Sin comprobar en sesión real que el hook salte con herramientas MCP. Con Bash y con `PowerShell`, sí (26/10:
   bloqueó `git commit` en moneyball-web desde PowerShell).
-- Sin comprobar en sesión real qué `CLAUDE_PROJECT_DIR` llega en una sesión de worktree (0.6.0 funciona con las dos
-  respuestas) ni que el `env` de `settings.json` llegue a los hooks.
+- Sin comprobar en sesión real: qué `CLAUDE_PROJECT_DIR` llega a los hooks en una sesión de worktree (0.6.0 funciona
+  con las dos respuestas), que `verify-on-stop` verifique el worktree y no la carpeta principal, y que el `env` de
+  `settings.json` llegue a los hooks. Que el guardián frena un Edit protegido en un worktree sí está probado (28/12).
+- Los pasos para actualizar el plugin (README y guía para quien no programa) están reescritos, pero nadie los ha seguido
+  de principio a fin ([registro](registro/2026-12-28-luis-cambio-bitacora-0.6.0-publicada.md)).

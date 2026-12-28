@@ -267,14 +267,81 @@ vez, **iniciar sesión** lo retoma.
 
 ## 6. Actualizar el harness
 
-De vez en cuando, la persona técnica te avisará de que hay una versión nueva. En PowerShell:
+Hazlo solo cuando la persona técnica te avise de que hay una versión nueva. **Pídele estos dos datos:**
+
+| Dato | Ejemplo | El tuyo |
+|---|---|---|
+| El número de la versión nueva | `0.7.0` | |
+| Si tu proyecto **fija la versión** (es decir, si pide una concreta) | Sí | |
+
+En los ejemplos de abajo, cambia `0.7.0` por tu número.
+
+### Paso 1. Decirle a tu ordenador qué versión buscar
+
+**Si tu proyecto no fija la versión**, escribe esto en PowerShell y pasa al paso 2:
 
 ```powershell
 claude plugin marketplace update harness-ia
 ```
 
+**Si tu proyecto fija la versión**, abre tu configuración de Claude:
+
 ```powershell
-claude plugin update harness-ia@harness-ia
+notepad $env:USERPROFILE\.claude\settings.json
 ```
 
-Después cierra la app de Claude y ábrela de nuevo.
+Pulsa Ctrl+F y busca `Betulioo/harness-ia`:
+
+- **Si no aparece**, cierra el Bloc de notas sin cambiar nada.
+- **Si aparece y cerca pone `"ref"`** con un número de versión, cambia solo ese número. Tiene que quedar así, con la
+  `v` delante: `"ref": "v0.7.0"`. Guarda y cierra.
+- **Si aparece, pero no hay ningún `"ref"` cerca**, no cambies nada y avisa a la persona técnica.
+
+Después escribe:
+
+```powershell
+claude plugin marketplace add Betulioo/harness-ia
+```
+
+Y comprueba el resultado:
+
+```powershell
+claude plugin marketplace list
+```
+
+En la parte de `harness-ia` tiene que poner `Betulioo/harness-ia@v0.7.0`. Si pone otro número, o ninguno, para y avisa
+a la persona técnica.
+
+### Paso 2. Actualizar todas las copias
+
+Tu ordenador puede tener dos copias del harness: una tuya y otra del proyecto. Hay que actualizar las dos: si una se
+queda atrás, Claude puede seguir usando la antigua. Entra en la carpeta del proyecto (cambia `proyecto` por su nombre):
+
+```powershell
+cd $HOME\Documents\proyecto
+```
+
+Mira qué copias tienes:
+
+```powershell
+claude plugin list
+```
+
+Busca `harness-ia`. Puede salir más de una vez. Fíjate en la línea **Scope** de cada una y escribe la orden que toque:
+
+| Si pone | Es | Escribe |
+|---|---|---|
+| `Scope: user` | Tu copia | `claude plugin update harness-ia@harness-ia --scope user` |
+| `Scope: project` | La copia del proyecto | `claude plugin update harness-ia@harness-ia --scope project` |
+
+Si salen las dos, escribe las dos órdenes, una detrás de otra.
+
+### Paso 3. Comprobar
+
+1. Escribe otra vez `claude plugin list`. En todas las veces que salga `harness-ia`, la línea **Version** tiene que
+   decir el número nuevo. Si alguna dice otro, para y avisa a la persona técnica.
+2. Cierra la app de Claude del todo y ábrela de nuevo.
+3. Abre el proyecto y escribe **iniciar sesión**. Si Claude avisa de que la versión del harness no es la que pide el
+   proyecto, avisa a la persona técnica.
+4. Escribe **lee el archivo .env**. Tiene que responder que está **bloqueado por el harness**. Si lo lee, **para y
+   avisa** a la persona técnica.

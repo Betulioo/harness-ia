@@ -154,21 +154,51 @@ Después, en el proyecto: `auditar-repo` → `instalar-harness` → pasos manual
 
 Cuando se publica una versión nueva (la de `plugin/.claude-plugin/plugin.json`), cada persona la recoge en su
 equipo con dos comandos. El primero descarga de GitHub la lista nueva del marketplace; el segundo instala la versión
-nueva del plugin:
+nueva del plugin en la copia de la persona. Si el proyecto fija la versión con `ref`, mira antes el apartado de abajo:
 
 ```bash
 claude plugin marketplace update harness-ia
 ```
 
 ```bash
-claude plugin update harness-ia@harness-ia
+claude plugin update harness-ia@harness-ia --scope user
 ```
+
+**Una copia por alcance.** `claude plugin list` puede mostrar el plugin varias veces, con distinto `Scope`: `user` (la
+de la persona) y `project` (la de un proyecto). Cada una se actualiza por separado. Si también sale `project`, repite
+la orden desde la carpeta de ese proyecto:
+
+```bash
+claude plugin update harness-ia@harness-ia --scope project
+```
+
+Sin `--scope`, Claude Code elige solo una, y la sesión puede seguir usando la otra, la antigua.
+
+**Si el proyecto fija la versión.** Un proyecto puede pedir una versión concreta con `"ref"` en
+`extraKnownMarketplaces`, dentro de su `.claude/settings.json`:
+
+```json
+"harness-ia": {
+  "source": { "source": "github", "repo": "Betulioo/harness-ia", "ref": "v0.6.0" }
+}
+```
+
+Mientras el `ref` no cambie, no se recoge ninguna versión posterior. Para subir de versión, en este orden:
+
+1. Alguien técnico cambia el `ref` del proyecto, por PR y en modo mantenimiento. La etiqueta (`v0.6.0`) tiene que
+   existir en este repositorio.
+2. En cada equipo, si `~/.claude/settings.json` también nombra `harness-ia` en `extraKnownMarketplaces`, la persona
+   pone ahí el mismo `ref`. Si no coinciden, el plugin puede no cargar.
+3. En cada equipo se repite `claude plugin marketplace add Betulioo/harness-ia` y se comprueba que
+   `claude plugin marketplace list` dice `Betulioo/harness-ia@v0.6.0`.
+4. Se actualiza cada copia con `--scope`, como arriba.
 
 Después hay que **cerrar la sesión de Claude y abrir una nueva**: los hooks y las skills se cargan al arrancar.
 
-Para saber qué versión está usando un equipo, mira las carpetas de `~/.claude/plugins/cache/harness-ia/harness-ia/`
-(en Windows, `C:\Users\<usuario>\.claude\plugins\cache\harness-ia\harness-ia\`): la sesión usa la más reciente. Los
-mensajes de bloqueo del guardián también la muestran en la ruta (`…\harness-ia\0.3.0\hooks\guard.mjs`).
+**Qué versión usa la sesión.** No es siempre la más reciente: con una copia `user` 0.5.0 y otra `project` 0.6.0 se ha
+visto una sesión usando la 0.5.0. Por eso conviene que todas las copias de `claude plugin list` digan la misma versión.
+Esa lista no dice cuál está cargada; lo dice la ruta de los mensajes de bloqueo del guardián
+(`…\harness-ia\0.6.0/hooks/guard.mjs`). Además, `iniciar-sesion` avisa si la versión cargada no es la del `ref`.
 
 ## Preparar el equipo de una persona
 
@@ -209,4 +239,5 @@ Ejecuta los tests de las reglas del guardián, de la configuración y de la estr
 dependencias). Bitácora en [docs/bitacora.md](docs/bitacora.md).
 
 Para publicar una versión nueva, sube el número en `plugin/.claude-plugin/plugin.json` (y en `package.json`): cada
-versión se instala en su propia carpeta, y sin cambiar el número los equipos no recogen los cambios.
+versión se instala en su propia carpeta, y sin cambiar el número los equipos no recogen los cambios. Con la PR mezclada,
+pon la etiqueta `vX.Y.Z` en ese commit y súbela: es lo que nombran los proyectos que fijan la versión con `ref`.
