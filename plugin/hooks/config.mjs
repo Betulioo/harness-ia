@@ -2,10 +2,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { compilePattern, toolExpression, validateProjectConfig } from "./config-validation.mjs";
 
 export const CONFIG_PATH = ".claude/harness.json";
-
-export const COMMIT_POLICIES = Object.freeze(["persona", "rama"]);
 
 // Lo que protege al propio harness: si el agente pudiera editarlo, podría desactivar sus protecciones.
 export const HARNESS_PATHS = Object.freeze([
@@ -35,19 +34,14 @@ export const DEFAULT_CONFIG = Object.freeze({
 export function loadConfig(projectDir) {
   const configFile = path.join(projectDir, CONFIG_PATH);
   const projectConfig = existsSync(configFile) ? JSON.parse(readFileSync(configFile, "utf8")) : {};
-  const config = {
+  // Un ajuste mal escrito se descubre al cargar, no a mitad de una evaluación del guardián.
+  validateProjectConfig(projectConfig);
+  return {
     ...DEFAULT_CONFIG,
     ...projectConfig,
     protectedPaths: [...HARNESS_PATHS, ...(projectConfig.protectedPaths ?? [])],
     blockedTools: [...HARNESS_BLOCKED_TOOLS, ...(projectConfig.blockedTools ?? [])],
   };
-  if (!COMMIT_POLICIES.includes(config.commitPolicy)) {
-    throw new Error(`commitPolicy debe ser ${COMMIT_POLICIES.join(" o ")}, no "${config.commitPolicy}"`);
-  }
-  // Una expresión mal escrita se descubre al cargar, no a mitad de una evaluación del guardián.
-  config.blockedTools.forEach(toolMatcher);
-  config.blockedCommands.forEach((rule) => compilePattern(rule.pattern));
-  return config;
 }
 
 /**
@@ -56,20 +50,13 @@ export function loadConfig(projectDir) {
  * los conectores que llegan con un prefijo que no se conoce de antemano (`mcp__<uuid>__execute_sql`).
  */
 export function toolMatcher(pattern) {
-  if (pattern.length > 2 && pattern.startsWith("/") && pattern.endsWith("/")) {
-    const expression = compilePattern(pattern.slice(1, -1));
+  const expressionText = toolExpression(pattern);
+  if (expressionText !== undefined) {
+    const expression = compilePattern(expressionText);
     return (toolName) => expression.test(toolName);
   }
   if (pattern.endsWith("*")) return (toolName) => toolName.startsWith(pattern.slice(0, -1));
   return (toolName) => toolName === pattern;
-}
-
-function compilePattern(pattern) {
-  try {
-    return new RegExp(pattern, "i");
-  } catch (error) {
-    throw new Error(`la expresión "${pattern}" no es válida (${error.message})`);
-  }
 }
 
 /**
