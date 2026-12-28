@@ -3,6 +3,7 @@
 Índice de las decisiones importantes, una por línea y la más reciente arriba. El detalle (qué se descartó y por qué)
 está en la entrada del registro enlazada. Formato en [bitacora.md](bitacora.md#cómo-se-escribe-esta-bitácora).
 
+- 2026-12-28 · luis · Un ajuste desconocido o mal escrito en `harness.json` bloquea, no solo avisa · ignorado, deja una protección sin efecto sin que nadie lo sepa · [entrada](registro/2026-12-28-luis-cambio-0.7.0.md)
 - 2026-10-28 · luis · El mantenimiento no vale si `HARNESS_MAINTENANCE` aparece en un `settings.json`, y el agente no puede fijarla · Claude Code no dice de dónde viene la variable · [entrada](registro/2026-10-28-luis-cambio-0.6.0.md)
 - 2026-10-28 · luis · Las rutas protegidas cuentan desde la copia del repo que contiene el archivo (worktrees incluidos) · en un worktree no se protegía nada · [entrada](registro/2026-10-28-luis-cambio-0.6.0.md)
 - 2026-10-28 · luis · El agente no pone etiquetas de ninguna forma salvo en mantenimiento · una etiqueta puede saltarse la CI · [entrada](registro/2026-10-28-luis-cambio-0.6.0.md)

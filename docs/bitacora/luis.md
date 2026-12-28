@@ -4,17 +4,21 @@ Su foto vigente: se reemplaza al cerrar cada paso. Formato en [la bitácora com�
 
 ## En curso
 
-Bitácora al día tras publicar la 0.6.0, y corregido cómo se actualiza el plugin en el README y en la guía para quien no
-programa. Rama `cambio/bitacora-0.6.0-publicada`
-([registro](../registro/2026-12-28-luis-cambio-bitacora-0.6.0-publicada.md)).
+0.7.0, validación de `harness.json`, en la rama `cambio/0.7.0`
+([registro](../registro/2026-12-28-luis-cambio-0.7.0.md)). Sale de `cambio/bitacora-0.6.0-publicada`, que está subida y
+sin mezclar ([registro](../registro/2026-12-28-luis-cambio-bitacora-0.6.0-publicada.md)).
 
 ## Próximo paso
 
-1. Revisar el diff de esa rama, commit, PR y mezclar. No hace falta versión nueva: solo cambia documentación.
-2. Probar en sesión real lo que falta: `verify-on-stop` en un worktree, una herramienta MCP bloqueada, y el `env` de
+1. Mezclar primero la PR de `cambio/bitacora-0.6.0-publicada`. Después, revisar el diff de `cambio/0.7.0`, commit, PR,
+   mezclar y poner la etiqueta `v0.7.0` en ese commit.
+2. En moneyball-web, subir el `ref` a `v0.7.0` y actualizar los equipos (README, "Actualizar el plugin").
+3. Probar en sesión real lo que falta: `verify-on-stop` en un worktree, una herramienta MCP bloqueada, y el `env` de
    `settings.json` en los hooks. `CLAUDE_PROJECT_DIR` hay que mirarlo desde el hook: en Bash llega vacía.
-3. Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto.
-4. Sin decidir: `.gitattributes` con `eol=lf` en el plugin y en la plantilla (el `pre-push` con CRLF falla).
+4. Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto.
+5. Sin decidir: perfiles de partida y una página local que genere `harness.json`; fijar el `ref` en la plantilla de
+   `settings.json`.
+6. Sin decidir: `.gitattributes` con `eol=lf` en el plugin y en la plantilla (el `pre-push` con CRLF falla).
 
 Lo que queda del informe en moneyball-web y en cada equipo se sigue en la bitácora de ese repo.
 

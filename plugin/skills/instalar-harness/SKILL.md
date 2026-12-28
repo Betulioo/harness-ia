@@ -40,6 +40,9 @@ Las plantillas están en la carpeta `plantillas/` junto a esta skill.
 - Sustituye cada `{{...}}` por el valor del proyecto. Al terminar,
   `grep -rnE '(^|[^$]){{' CLAUDE.md docs .claude .githooks .github` no debe encontrar nada (las expresiones `${{ }}`
   de GitHub Actions no son huecos).
+- `.claude/harness.json` se escribe de una vez y ya relleno, sin copiar antes la plantilla: con un hueco `{{...}}`, un
+  ajuste desconocido o un valor mal escrito, el guardián bloquea todas las herramientas, también en mantenimiento, y
+  solo lo puede corregir una persona en un editor de texto. El mensaje de bloqueo dice qué ajuste está mal.
 - Añade a `package.json` (o equivalente) el script `verify` si falta y `"prepare": "git config core.hooksPath .githooks"`.
 - Si no hay `docs/plan.md`, crea uno mínimo con los pasos del "Plan de mejora" de la auditoría.
 

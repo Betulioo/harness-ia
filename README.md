@@ -114,8 +114,17 @@ las mezcla una persona en GitHub.
 - `blockedTools`: nombre exacto, prefijo con `*` (`mcp__vercel__*`) o expresión regular entre barras
   (`/__(apply_migration|execute_sql)$/`). La expresión sirve para los conectores que llegan con un prefijo
   desconocido, como los añadidos desde claude.ai (`mcp__<uuid>__…`). Se suman a las del harness.
-- `blockedCommands`: expresión regular (sin distinguir mayúsculas) y motivo.
-- Una expresión mal escrita hace que `harness.json` no sea válido, y el guardián bloquea hasta que se corrija.
+- `blockedCommands`: expresión regular (`pattern`, sin distinguir mayúsculas) y motivo (`reason`), los dos obligatorios.
+- `verifyCommand` puede ser `null`: entonces no se comprueba nada al terminar el turno.
+
+**Si está mal escrito, bloquea.** Un ajuste ignorado dejaría una protección sin efecto sin que nadie lo sepa. Por eso
+un ajuste desconocido (`protectedPath` sin la «s»), un tipo equivocado, un texto vacío, un hueco `{{...}}` de la
+plantilla o una expresión no válida hacen que el guardián bloquee todas las herramientas, también en mantenimiento. El
+mensaje enumera todos los problemas y sugiere el nombre correcto. Lo corrige una persona en un editor de texto. Solo
+se admite además `$schema`.
+
+Un ajuste que estrene una versión nueva del plugin también es desconocido para las anteriores: antes de usarlo en un
+proyecto, sube el `ref` y actualiza todos los equipos (ver "Actualizar el plugin").
 
 **Modo mantenimiento:** quien sea técnico arranca Claude con `HARNESS_MAINTENANCE=1` para editar las rutas
 protegidas. Los secretos siguen bloqueados. Solo vale así, puesta al arrancar: si la variable aparece en el bloque

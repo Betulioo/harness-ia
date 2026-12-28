@@ -23,6 +23,8 @@ nombre: son de antes de ese formato y no se renombran.
 - [x] 0.6.0 (publicada, PR #2 y etiqueta `v0.6.0`): segunda auditoría de moneyball-web. Etiquetas en todas sus formas,
   rutas protegidas y verificación en worktrees, mantenimiento solo desde la variable al arrancar, el fin de turno
   no deja terminar si no puede leer, `iniciar-sesion` avisa si la versión no es la fijada
+- [ ] 0.7.0 (rama `cambio/0.7.0`, sin publicar): `harness.json` se valida al cargar. Un ajuste desconocido, de otro
+  tipo, vacío o con un hueco de la plantilla bloquea y dice cómo corregirlo
 - [ ] Piloto en moneyball-web: en curso, con su propia bitácora. Usa la 0.6.0 en el equipo de luis; el de rafa aún no
   tiene el plugin
 - [ ] Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto (opción sin comandos)
