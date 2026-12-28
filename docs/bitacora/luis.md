@@ -4,15 +4,14 @@ Su foto vigente: se reemplaza al cerrar cada paso. Formato en [la bitácora com�
 
 ## En curso
 
-0.7.0, validación de `harness.json`, en la rama `cambio/0.7.0`
-([registro](../registro/2026-12-28-luis-cambio-0.7.0.md)). Sale de `cambio/bitacora-0.6.0-publicada`, que está subida y
-sin mezclar ([registro](../registro/2026-12-28-luis-cambio-bitacora-0.6.0-publicada.md)).
+Rama `cambio/marketplace-con-version`, solo documentación: la orden `marketplace add` lleva la versión cuando el proyecto
+la fija ([registro](../registro/2026-12-28-luis-cambio-marketplace-con-version.md)). La 0.7.0 ya está publicada.
 
 ## Próximo paso
 
-1. Mezclar primero la PR de `cambio/bitacora-0.6.0-publicada`. Después, revisar el diff de `cambio/0.7.0`, commit, PR,
-   mezclar y poner la etiqueta `v0.7.0` en ese commit.
-2. En moneyball-web, subir el `ref` a `v0.7.0` y actualizar los equipos (README, "Actualizar el plugin").
+1. Revisar el diff de `cambio/marketplace-con-version`, commit, PR y mezclar. No hace falta versión nueva.
+2. En una sesión de mantenimiento, rama `cambio/lint-pre-push-ci`: lint, pre-push y CI para este repo (plan aprobado por
+   luis el 28/12). Después, proteger `main` en GitHub.
 3. Probar en sesión real lo que falta: `verify-on-stop` en un worktree, una herramienta MCP bloqueada, y el `env` de
    `settings.json` en los hooks. `CLAUDE_PROJECT_DIR` hay que mirarlo desde el hook: en Bash llega vacía.
 4. Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto.

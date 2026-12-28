@@ -151,6 +151,10 @@ claude plugin marketplace add Betulioo/harness-ia
 claude plugin install harness-ia@harness-ia
 ```
 
+Si el proyecto fija la versión con `ref` ([abajo](#actualizar-el-plugin)), la primera orden lleva esa misma versión:
+`claude plugin marketplace add Betulioo/harness-ia@v0.7.0`. Sin ella puede fallar con «its source doesn't match its
+extraKnownMarketplaces entry».
+
 Para probar cambios sin publicarlos, el marketplace también se puede añadir desde la carpeta local
 (`claude plugin marketplace add <ruta a harness-ia>`).
 
@@ -198,8 +202,8 @@ Mientras el `ref` no cambie, no se recoge ninguna versión posterior. Para subir
    existir en este repositorio.
 2. En cada equipo, si `~/.claude/settings.json` también nombra `harness-ia` en `extraKnownMarketplaces`, la persona
    pone ahí el mismo `ref`. Si no coinciden, el plugin puede no cargar.
-3. En cada equipo se repite `claude plugin marketplace add Betulioo/harness-ia` y se comprueba que
-   `claude plugin marketplace list` dice `Betulioo/harness-ia@v0.6.0`.
+3. En cada equipo se ejecuta `claude plugin marketplace add Betulioo/harness-ia@v0.6.0`, con la misma versión que el
+   `ref`, y se comprueba que `claude plugin marketplace list` dice `Betulioo/harness-ia@v0.6.0`.
 4. Se actualiza cada copia con `--scope`, como arriba.
 
 Después hay que **cerrar la sesión de Claude y abrir una nueva**: los hooks y las skills se cargan al arrancar.
