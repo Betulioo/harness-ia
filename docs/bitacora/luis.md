@@ -4,14 +4,14 @@ Su foto vigente: se reemplaza al cerrar cada paso. Formato en [la bitácora com�
 
 ## En curso
 
-Rama `cambio/lint-pre-push-ci`: lint, pre-push y CI para este repo
-([registro](../registro/2026-12-29-luis-cambio-lint-pre-push-ci.md)). Subido con PR; la primera CI falló y los
-tests están corregidos en local.
+Rama `cambio/bitacora-main-protegida`, solo documentación: la bitácora al día con el lint, el pre-push y la CI ya mezclados
+y `main` protegida ([registro](../registro/2026-12-29-luis-cambio-bitacora-main-protegida.md)). Falta subirla.
 
 ## Próximo paso
 
-1. Commit y push de los tests corregidos y estas notas: la PR ya abierta se actualiza sola. No hace falta versión nueva.
-2. Ver la CI en verde en Linux y Windows, mezclar y proteger `main` en GitHub: exigir PR y las dos comprobaciones.
+1. Commit, push y PR de `cambio/bitacora-main-protegida`. No hace falta versión nueva.
+2. Sin decidir: una versión nueva del plugin con los dos primeros Problemas abiertos (`GIT_DIR` en la plantilla y la ruta
+   corta de Windows, que antes hay que confirmar).
 3. Probar en sesión real lo que falta: `verify-on-stop` en un worktree, una herramienta MCP bloqueada, y el `env` de
    `settings.json` en los hooks. `CLAUDE_PROJECT_DIR` hay que mirarlo desde el hook: en Bash llega vacía.
 4. Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto.
