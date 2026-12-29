@@ -5,12 +5,11 @@ Su foto vigente: se reemplaza al cerrar cada paso. Formato en [la bitácora com�
 ## En curso
 
 Rama `cambio/lint-pre-push-ci`: lint, pre-push y CI para este repo
-([registro](../registro/2026-12-29-luis-cambio-lint-pre-push-ci.md)). Diff revisado; falta un arreglo a mano y subirlo.
+([registro](../registro/2026-12-29-luis-cambio-lint-pre-push-ci.md)). Revisado y corregido; falta subirlo.
 
 ## Próximo paso
 
-1. Añadir a mano `unset $(git rev-parse --local-env-vars)` en `.githooks/pre-push`, antes de `npm run` (ver Problemas
-   abiertos). Después, commit (con `git add --chmod=+x .githooks/pre-push`) y PR. No hace falta versión nueva.
+1. Commit de lo que queda (el permiso de ejecución de `pre-push` y estas notas), push y PR. No hace falta versión nueva.
 2. Ver la CI en verde en Linux y Windows, mezclar y proteger `main` en GitHub: exigir PR y las dos comprobaciones.
 3. Probar en sesión real lo que falta: `verify-on-stop` en un worktree, una herramienta MCP bloqueada, y el `env` de
    `settings.json` en los hooks. `CLAUDE_PROJECT_DIR` hay que mirarlo desde el hook: en Bash llega vacía.
@@ -23,9 +22,8 @@ Lo que queda del informe en moneyball-web y en cada equipo se sigue en la bitác
 
 ## Problemas abiertos
 
-- El `pre-push` lanzado desde un worktree recibe `GIT_DIR`, y los tests que crean repos temporales hacen sus commits en el
-  repo real. El arreglo está probado en una copia; el guardián no deja al agente editar el archivo.
-- La plantilla del `pre-push` tiene el mismo hueco. Corregirla pide versión nueva del plugin.
+- La plantilla del `pre-push` no quita `GIT_DIR`: al subir desde un worktree, los tests que crean repos temporales pueden
+  hacer sus commits en el repo real. En este repo ya está corregido; la plantilla pide versión nueva del plugin.
 - `gh` no está en el PATH de la terminal del agente: lo que lo necesita lo hace luis a mano.
 - `isUserSettingsFile` y el bloqueo por terminal de `~/.claude/settings*.json` no miran `CLAUDE_CONFIG_DIR` (el
   mantenimiento sí). Solo importa si algún equipo lo usa.
