@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { findWorktreeRoot, loadConfig, readCurrentBranch, readMaintenance, settingsFilesFor } from "./config.mjs";
+import { findWorktreeRoot, loadConfig, readCurrentBranch, readMaintenance, resolveRealPath, settingsFilesFor } from "./config.mjs";
 import { evaluateToolUse } from "./guard-rules.mjs";
 
 const BLOCK_EXIT_CODE = 2;
@@ -59,6 +59,7 @@ function evaluate(config) {
       getCurrentBranch: () => readCurrentBranch(workingDir),
       // Solo se pregunta a git si la ruta no está protegida ya desde la carpeta del proyecto.
       findWorktreeRoot: (absolutePath) => findWorktreeRoot(absolutePath, projectDir),
+      resolveRealPath,
       maintenance: maintenance.active,
     });
     return verdict.blocked ? { ...verdict, reason: verdict.reason + maintenanceNote(maintenance) } : verdict;

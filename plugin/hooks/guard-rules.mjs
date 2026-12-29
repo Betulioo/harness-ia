@@ -91,19 +91,45 @@ function changesLabelsByMcp(toolName, toolInput) {
 function evaluateFileTool(toolName, toolInput, context) {
   const filePaths = FILE_PATH_FIELDS.map((field) => toolInput[field]).filter((value) => typeof value === "string");
   for (const filePath of filePaths) {
-    if (isSecretFile(filePath)) {
-      return blocked(`${filePath} guarda credenciales y el agente no puede abrirlo. Si hace falta un valor, que lo pegue la persona.`);
-    }
-    // También en mantenimiento: si el agente pudiera escribir aquí, podría activar el mantenimiento él mismo.
-    if (WRITE_TOOLS.has(toolName) && isUserSettingsFile(filePath, context)) {
-      return blocked(`${filePath} son los ajustes de Claude Code de la persona: los cambia ella, no el agente.`);
-    }
-    if (WRITE_TOOLS.has(toolName) && writesMaintenanceOutsideProject(filePath, toolInput, context)) {
-      return blocked(`${filePath} está fuera del proyecto y lo que se escribe menciona HARNESS_MAINTENANCE: el modo mantenimiento lo activa una persona al arrancar Claude, no el agente.`);
-    }
-    if (WRITE_TOOLS.has(toolName) && !context.maintenance && isProtectedPath(filePath, context)) {
-      return blocked(`${filePath} forma parte de las protecciones del proyecto y solo lo cambia alguien técnico.`);
-    }
+    const verdict = evaluateFilePath({ filePath, label: filePath }, toolName, toolInput, context);
+    if (verdict.blocked) return verdict;
+    const real = readRealLocation(filePath, context);
+    const realVerdict = real ? evaluateFilePath(real.file, toolName, toolInput, real.context) : ALLOWED;
+    if (realVerdict.blocked) return realVerdict;
+  }
+  return ALLOWED;
+}
+
+/**
+ * El mismo archivo por su ruta real, si se ha escrito de otra forma (un enlace o un nombre corto de Windows). Se
+ * comprueban las dos: la escrita y la real. Las carpetas del proyecto y de la persona también se pasan a su ruta real,
+ * para comparar igual con igual. undefined si las tres ya son las reales: repetir la comprobación no diría nada nuevo.
+ */
+function readRealLocation(filePath, context) {
+  const writtenPath = path.resolve(context.projectDir, expandHome(filePath, context));
+  const realPath = context.resolveRealPath(writtenPath);
+  const projectDir = context.resolveRealPath(context.projectDir);
+  const homeDir = context.homeDir ? context.resolveRealPath(context.homeDir) : context.homeDir;
+  const sameFolders = projectDir === path.resolve(context.projectDir) && (!homeDir || homeDir === path.resolve(context.homeDir));
+  if (realPath === writtenPath && sameFolders) return undefined;
+  const label = realPath === writtenPath ? filePath : `${filePath} (en realidad, ${realPath})`;
+  return { file: { filePath: realPath, label }, context: { ...context, projectDir, homeDir } };
+}
+
+function evaluateFilePath({ filePath, label }, toolName, toolInput, context) {
+  if (isSecretFile(filePath)) {
+    return blocked(`${label} guarda credenciales y el agente no puede abrirlo. Si hace falta un valor, que lo pegue la persona.`);
+  }
+  if (!WRITE_TOOLS.has(toolName)) return ALLOWED;
+  // También en mantenimiento: si el agente pudiera escribir aquí, podría activar el mantenimiento él mismo.
+  if (isUserSettingsFile(filePath, context)) {
+    return blocked(`${label} son los ajustes de Claude Code de la persona: los cambia ella, no el agente.`);
+  }
+  if (writesMaintenanceOutsideProject(filePath, toolInput, context)) {
+    return blocked(`${label} está fuera del proyecto y lo que se escribe menciona HARNESS_MAINTENANCE: el modo mantenimiento lo activa una persona al arrancar Claude, no el agente.`);
+  }
+  if (!context.maintenance && isProtectedPath(filePath, context)) {
+    return blocked(`${label} forma parte de las protecciones del proyecto y solo lo cambia alguien técnico.`);
   }
   return ALLOWED;
 }
@@ -125,9 +151,14 @@ function isSecretFile(filePath) {
 
 function isUserSettingsFile(filePath, context) {
   if (!context.homeDir) return false;
-  const expandedPath = filePath.replace(/^~(?=$|[\\/])/, context.homeDir);
-  const relativePath = toForwardSlashes(path.relative(path.join(context.homeDir, ".claude"), path.resolve(expandedPath)));
+  const absolutePath = path.resolve(expandHome(filePath, context));
+  const relativePath = toForwardSlashes(path.relative(path.join(context.homeDir, ".claude"), absolutePath));
   return USER_SETTINGS_FILES.has(relativePath.toLowerCase());
+}
+
+/** `~/x` con la carpeta de la persona delante. */
+function expandHome(filePath, context) {
+  return context.homeDir ? filePath.replace(/^~(?=$|[\\/])/, () => context.homeDir) : filePath;
 }
 
 /**

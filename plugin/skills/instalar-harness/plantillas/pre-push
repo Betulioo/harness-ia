@@ -4,6 +4,10 @@
 # por eso la CI repite la comprobación en GitHub en cada PR.
 set -e
 
+# Desde un worktree, git pasa GIT_DIR al hook. Sin quitarla, los tests que crean repos temporales harían sus commits en
+# este repositorio.
+unset $(git rev-parse --local-env-vars)
+
 echo "pre-push: {{comando de verificación}}…"
 {{comando de verificación}}
 echo "pre-push: todo en verde."

@@ -88,6 +88,10 @@ Salvo en modo mantenimiento:
 - Si el proyecto protege `package.json` o su lock: `npm pkg set|delete`, `npm install|add|uninstall|update…`
   (`npm ci` sí se permite).
 
+Con las herramientas de archivos (leer, editar, escribir), cuenta el archivo real y no cómo se escriba su ruta: un enlace
+o un nombre corto de Windows (`ENV~1` en vez de `.env`) se bloquean igual. **Límite conocido:** en los comandos de terminal
+el guardián solo analiza el texto, así que ahí no reconoce esas otras formas de nombrar un archivo.
+
 Si el guardián falla al evaluar una orden, la bloquea.
 
 Según `commitPolicy`:
@@ -152,7 +156,7 @@ claude plugin install harness-ia@harness-ia
 ```
 
 Si el proyecto fija la versión con `ref` ([abajo](#actualizar-el-plugin)), la primera orden lleva esa misma versión:
-`claude plugin marketplace add Betulioo/harness-ia@v0.7.0`. Sin ella puede fallar con «its source doesn't match its
+`claude plugin marketplace add Betulioo/harness-ia@v0.7.1`. Sin ella puede fallar con «its source doesn't match its
 extraKnownMarketplaces entry».
 
 Para probar cambios sin publicarlos, el marketplace también se puede añadir desde la carpeta local
