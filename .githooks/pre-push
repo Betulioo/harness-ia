@@ -1,0 +1,20 @@
+#!/bin/sh
+# Antes de subir: el mismo "terminado" que pide la skill cerrar-paso. Se activa con `npm install` (script "prepare").
+# Se puede saltar con --no-verify (el harness lo bloquea al agente); por eso la CI repite la comprobación en GitHub.
+set -e
+
+# A main se llega por PR. Git pasa una línea por rama: referencia local, su SHA, referencia remota y su SHA.
+while read -r referencia_local sha_local referencia_remota sha_remoto; do
+  if [ "$referencia_remota" = "refs/heads/main" ]; then
+    echo "pre-push: a main solo se llega por PR. Sube tu rama y abre la PR en GitHub." >&2
+    exit 1
+  fi
+done
+
+# Desde un worktree, git pasa GIT_DIR al hook. Sin quitarla, los tests que crean repos temporales harían sus commits en
+# este repositorio.
+unset $(git rev-parse --local-env-vars)
+
+echo "pre-push: npm run verify (lint y tests)…"
+npm run --silent verify
+echo "pre-push: todo en verde."

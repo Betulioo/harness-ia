@@ -21,6 +21,7 @@ abiertos); al terminar un paso, la lista de cierre de `plugin/skills/cerrar-paso
 
 ## Convenciones
 
-- Node ≥ 20.19, ESM (`.mjs`), sin dependencias. Tests con `node:test` y `node:assert/strict`.
+- Node ≥ 20.19, ESM (`.mjs`), sin dependencias en `plugin/`; las de desarrollo, solo para el lint. Tests con `node:test` y
+  `node:assert/strict`.
 - Código y comentarios en español sencillo; nombres de variables en inglés, completos (nada de `cmd`, `cfg`, `ctx`).
 - Funciones pequeñas con nombre que diga qué hacen; los comentarios explican el porqué.

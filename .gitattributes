@@ -1,0 +1,2 @@
+# Los hooks los ejecuta sh: con finales CRLF (core.autocrlf en Windows) fallan en cada push.
+.githooks/* text eol=lf
