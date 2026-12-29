@@ -26,7 +26,16 @@ dos de sus puntos sin comprobar.
 
 - El agente intentó editar `.githooks/pre-push` → el guardián lo bloqueó por ser un archivo protegido → la línea la añadió
   luis a mano.
+- La primera CI (`6427bde`) falló en los dos sistemas, en "Lint y tests" → los tests suponían un equipo como el de luis →
+  corregidos los tests; `plugin/` no cambia. El registro de GitHub pide iniciar sesión: las causas salen de reproducirlas
+  en local, no de leerlo.
+  - Linux: un test usaba una ruta `C:\…`, que allí no es absoluta. Ahora la construye `path.resolve`. Reproducido con
+    `node:path` en modo posix: fallaba 1 de los 55 tests del guardián.
+  - Windows: la carpeta temporal llega en formato corto (`RUNNER~1`) y git devuelve la larga. Ahora se compara con
+    `realpathSync.native`. Reproducido con una carpeta temporal en formato corto: fallaban 2 de los 96.
 
 ## Sin comprobar
 
-- Los tests en Linux y con Node 20.19 exacto. Lo dirá la CI.
+- La CI en verde con estos arreglos.
+- Si el guardián reconoce un archivo protegido escrito con la ruta corta de Windows (`HARNES~1`). Por el código, parece que
+  no. El propio guardián bloqueó la prueba.

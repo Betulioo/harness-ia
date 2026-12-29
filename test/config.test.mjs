@@ -116,7 +116,8 @@ describe("Worktrees: la copia del repositorio que contiene un archivo", () => {
     git(projectDir, "add", "CLAUDE.md");
     git(projectDir, "commit", "-m", "inicio");
     git(projectDir, "worktree", "add", "-b", "sesion", path.join(".claude", "worktrees", "sesion"));
-    return { projectDir, worktreeDir: realpathSync(path.join(projectDir, ".claude", "worktrees", "sesion")) };
+    // native: git devuelve la ruta larga, y en la CI de Windows la carpeta temporal llega en formato corto (RUNNER~1).
+    return { projectDir, worktreeDir: realpathSync.native(path.join(projectDir, ".claude", "worktrees", "sesion")) };
   }
 
   it("un archivo de un worktree del proyecto, aunque aún no exista, pertenece a ese worktree", () => {
@@ -136,7 +137,7 @@ describe("Worktrees: la copia del repositorio que contiene un archivo", () => {
 
     const root = findWorktreeRoot(path.join(projectDir, "CLAUDE.md"), projectDir);
 
-    assert.equal(path.relative(realpathSync(projectDir), root), "");
+    assert.equal(path.relative(realpathSync.native(projectDir), root), "");
   });
 
   it("un archivo de otro repositorio, o fuera de git, no es del proyecto", () => {
