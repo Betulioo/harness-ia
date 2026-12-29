@@ -25,15 +25,14 @@ nombre: son de antes de ese formato y no se renombran.
   no deja terminar si no puede leer, `iniciar-sesion` avisa si la versión no es la fijada
 - [x] 0.7.0 (publicada, PR #4 y etiqueta `v0.7.0`): `harness.json` se valida al cargar. Un ajuste desconocido, de otro
   tipo, vacío o con un hueco de la plantilla bloquea y dice cómo corregirlo
-- [ ] Lint, pre-push y CI en este repo: hechos en `cambio/lint-pre-push-ci`, sin versión nueva. Falta mezclar la PR, ver
-  la CI en verde y proteger `main` ([registro](registro/2026-12-28-luis-cambio-lint-pre-push-ci.md))
+- [x] Lint, pre-push y CI en este repo (PR #6, sin versión nueva): CI en verde en Linux y Windows, y `main` protegida en
+  GitHub ([registro](registro/2026-12-29-luis-cambio-bitacora-main-protegida.md))
 - [ ] Piloto en moneyball-web: en curso, con su propia bitácora. Usa la 0.7.0 en el equipo de luis; el de rafa aún no
   tiene el plugin
 - [ ] Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto (opción sin comandos)
 
 ## Problemas abiertos del proyecto
 
-- No consta que los tests se hayan ejecutado en Linux. Lo dirá la primera ejecución de la CI.
 - Sin comprobar en sesión real que el hook salte con herramientas MCP. Con Bash y con `PowerShell`, sí (26/10:
   bloqueó `git commit` en moneyball-web desde PowerShell).
 - Sin comprobar en sesión real: qué `CLAUDE_PROJECT_DIR` llega a los hooks en una sesión de worktree (0.6.0 funciona
