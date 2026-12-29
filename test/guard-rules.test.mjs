@@ -1,5 +1,6 @@
 // Tests de las reglas del guardián: cada test nombra la protección que comprueba (ver README, "Qué bloquea").
 import assert from "node:assert/strict";
+import path from "node:path";
 import { describe, it } from "node:test";
 import { DEFAULT_CONFIG, HARNESS_BLOCKED_TOOLS, HARNESS_PATHS } from "../plugin/hooks/config.mjs";
 import { evaluateToolUse } from "../plugin/hooks/guard-rules.mjs";
@@ -395,7 +396,8 @@ describe("Worktrees: las rutas protegidas cuentan desde la copia del repositorio
     const attempts = [
       fileTool("Edit", "/proyecto/.claude/worktrees/sesion-1/CLAUDE.md"),
       fileTool("Write", "/proyecto/.claude/worktrees/sesion-1/supabase/migrations/066_x.sql"),
-      fileTool("Edit", "C:\\proyecto\\.claude\\worktrees\\sesion-1\\.claude\\harness.json"),
+      // Como la escribe cada sistema: en Windows, con unidad y `\`.
+      fileTool("Edit", path.resolve("/proyecto/.claude/worktrees/sesion-1/.claude/harness.json")),
     ];
 
     const results = attempts.map((attempt) => isBlocked(attempt, context));

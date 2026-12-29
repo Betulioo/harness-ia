@@ -37,7 +37,7 @@ export function compilePattern(pattern) {
   try {
     return new RegExp(pattern, "i");
   } catch (error) {
-    throw new Error(`la expresión "${pattern}" no es válida (${error.message})`);
+    throw new Error(`la expresión "${pattern}" no es válida (${error.message})`, { cause: error });
   }
 }
 
@@ -117,7 +117,7 @@ function closestField(field, knownFields) {
 
 /** Letras que hay que añadir, quitar o cambiar para pasar de un texto al otro (distancia de Levenshtein). */
 function editDistance(source, target) {
-  let previousRow = Array.from({ length: target.length + 1 }, (_, i) => i);
+  let previousRow = [...Array(target.length + 1).keys()];
   for (const [sourceIndex, sourceLetter] of [...source].entries()) {
     const currentRow = [sourceIndex + 1];
     for (const [targetIndex, targetLetter] of [...target].entries()) {

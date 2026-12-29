@@ -245,11 +245,25 @@ equipo es la protección de la rama principal en GitHub con la CI obligatoria.
 ## Desarrollo
 
 ```bash
+npm install
+```
+
+Instala ESLint, solo para desarrollar (el plugin no tiene dependencias), y activa el pre-push de `.githooks/`.
+
+```bash
 npm run verify
 ```
 
-Ejecuta los tests de las reglas del guardián, de la configuración y de la estructura del plugin (`node:test`, sin
-dependencias). Bitácora en [docs/bitacora.md](docs/bitacora.md).
+Pasa el lint (`eslint.config.mjs`: nombres completos, sin la hora real en los tests y sin imports externos en `plugin/`)
+y los tests de las reglas del guardián, de la configuración y de la estructura del plugin (`node:test`).
+
+Lo mismo se comprueba dos veces más:
+
+- **pre-push** (`.githooks/pre-push`): rechaza el push a `main` y ejecuta `npm run verify` antes de subir una rama.
+- **CI** (`.github/workflows/ci.yml`): en cada PR y en cada push a `main`, en Linux con Node 20.19 y en Windows con
+  Node 22. No depende del equipo de nadie.
+
+Bitácora en [docs/bitacora.md](docs/bitacora.md).
 
 Para publicar una versión nueva, sube el número en `plugin/.claude-plugin/plugin.json` (y en `package.json`): cada
 versión se instala en su propia carpeta, y sin cambiar el número los equipos no recogen los cambios. Con la PR mezclada,

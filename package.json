@@ -5,10 +5,17 @@
   "type": "module",
   "description": "Plugin de Claude Code: forma de trabajar y protecciones para repositorios.",
   "scripts": {
+    "lint": "eslint .",
     "test": "node --test",
-    "verify": "npm test"
+    "verify": "npm run lint && npm test",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "engines": {
     "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }
