@@ -8,7 +8,8 @@ import { evaluateToolUse } from "../plugin/hooks/guard-rules.mjs";
 const PROJECT_DIR = "/proyecto";
 const HOME_DIR = "/home/persona";
 
-function buildContext({ branch = "cambio/titulo", maintenance = false, worktreeRoot, ...configOverrides } = {}) {
+function buildContext({ branch = "cambio/titulo", maintenance = false, worktreeRoot, realPaths = {}, ...configOverrides } = {}) {
+  const realPathOf = new Map(Object.entries(realPaths).map(([writtenPath, realPath]) => [path.resolve(writtenPath), path.resolve(realPath)]));
   return {
     config: {
       ...DEFAULT_CONFIG,
@@ -22,6 +23,8 @@ function buildContext({ branch = "cambio/titulo", maintenance = false, worktreeR
     getCurrentBranch: () => branch,
     // Sin git en los tests: la raíz del worktree que contiene el archivo, si la hay, la da cada test.
     findWorktreeRoot: () => worktreeRoot,
+    // Sin disco en los tests: la ruta real es la misma, salvo las que dé cada test.
+    resolveRealPath: (writtenPath) => realPathOf.get(path.resolve(writtenPath)) ?? path.resolve(writtenPath),
     maintenance,
   };
 }
@@ -292,6 +295,75 @@ describe("Ajustes de la persona: el agente no edita ~/.claude/settings.json", ()
 
     assert.deepEqual(results, [false, false]);
     assertAllowed(["cat ~/.claude/settings.json"]);
+  });
+});
+
+describe("Rutas cortas de Windows y enlaces: cuenta el archivo real, no cómo se escribe", () => {
+  it("bloquea leer credenciales con otro nombre, también desde una ruta relativa", () => {
+    const context = buildContext({ realPaths: { "/proyecto/ENV~1": "/proyecto/.env", "/proyecto/ENV~1.LOC": "/proyecto/.env.local" } });
+
+    const results = [fileTool("Read", "/proyecto/ENV~1"), fileTool("Read", "ENV~1.LOC")].map((attempt) => isBlocked(attempt, context));
+
+    assert.deepEqual(results, [true, true]);
+  });
+
+  it("bloquea editar rutas protegidas, también en un worktree fuera del proyecto", () => {
+    const inProject = buildContext({ realPaths: { "/PROYEC~1/CLAUDE~1/HARNES~1.JSO": "/proyecto/.claude/harness.json" } });
+    const inWorktree = buildContext({
+      protectedPaths: ["CLAUDE.md"],
+      worktreeRoot: "/worktrees/sesion-2",
+      realPaths: { "/WORKTR~1/sesion-2/CLAUDE.md": "/worktrees/sesion-2/CLAUDE.md" },
+    });
+
+    const results = [
+      isBlocked(fileTool("Edit", "/PROYEC~1/CLAUDE~1/HARNES~1.JSO"), inProject),
+      isBlocked(fileTool("Edit", "/WORKTR~1/sesion-2/CLAUDE.md"), inWorktree),
+    ];
+
+    assert.deepEqual(results, [true, true]);
+  });
+
+  it("bloquea editar los ajustes de la persona, también en mantenimiento", () => {
+    const context = buildContext({ maintenance: true, realPaths: { "/home/PERSON~1/CLAUDE~1/SETTIN~1.JSO": "/home/persona/.claude/settings.json" } });
+
+    const result = isBlocked(fileTool("Edit", "/home/PERSON~1/CLAUDE~1/SETTIN~1.JSO"), context);
+
+    assert.equal(result, true);
+  });
+
+  it("bloquea por su ruta real lo protegido de un proyecto o una carpeta de la persona abiertos por otra ruta", () => {
+    const context = buildContext({ realPaths: { "/proyecto": "/proyecto-largo", "/home/persona": "/home/persona-larga" } });
+
+    const results = [fileTool("Edit", "/proyecto-largo/.claude/harness.json"), fileTool("Edit", "/home/persona-larga/.claude/settings.json")].map(
+      (attempt) => isBlocked(attempt, context),
+    );
+
+    assert.deepEqual(results, [true, true]);
+  });
+
+  it("el motivo dice qué archivo es en realidad", () => {
+    const context = buildContext({ realPaths: { "/proyecto/ENV~1": "/proyecto/.env" } });
+
+    const result = evaluateToolUse(fileTool("Read", "/proyecto/ENV~1"), context);
+
+    assert.match(result.reason ?? "", /ENV~1 \(en realidad, .*\.env\)/);
+  });
+
+  it("permite archivos normales con nombre corto, .env.example y el proyecto abierto por su ruta corta", () => {
+    const shortNames = buildContext({
+      realPaths: { "/proyecto/DOCUME~1.TXT": "/proyecto/documento-largo.txt", "/proyecto/ENVEXA~1": "/proyecto/.env.example" },
+    });
+    // La carpeta del proyecto se escribe con la ruta corta y la real es otra: mencionar la variable dentro no es escribir fuera.
+    const shortProject = buildContext({ realPaths: { "/proyecto": "/proyecto-largo", "/proyecto/notas.md": "/proyecto-largo/notas.md" } });
+    const mention = { tool_name: "Write", tool_input: { file_path: "/proyecto/notas.md", content: "HARNESS_MAINTENANCE" } };
+
+    const results = [
+      isBlocked(fileTool("Edit", "/proyecto/DOCUME~1.TXT"), shortNames),
+      isBlocked(fileTool("Read", "/proyecto/ENVEXA~1"), shortNames),
+      isBlocked(mention, shortProject),
+    ];
+
+    assert.deepEqual(results, [false, false, false]);
   });
 });
 

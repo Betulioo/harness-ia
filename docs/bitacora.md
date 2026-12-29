@@ -27,6 +27,8 @@ nombre: son de antes de ese formato y no se renombran.
   tipo, vacío o con un hueco de la plantilla bloquea y dice cómo corregirlo
 - [x] Lint, pre-push y CI en este repo (PR #6, sin versión nueva): CI en verde en Linux y Windows, y `main` protegida en
   GitHub ([registro](registro/2026-12-29-luis-cambio-bitacora-main-protegida.md))
+- [ ] 0.7.1 (en `cambio/0.7.1`, sin publicar): el guardián reconoce un archivo por su ruta real (enlaces y nombres cortos
+  de Windows) y la plantilla del pre-push quita `GIT_DIR` ([registro](registro/2026-12-29-luis-cambio-0.7.1.md))
 - [ ] Piloto en moneyball-web: en curso, con su propia bitácora. Usa la 0.7.0 en el equipo de luis; el de rafa aún no
   tiene el plugin
 - [ ] Probar en la app de escritorio la activación por `.claude/settings.json` del proyecto (opción sin comandos)

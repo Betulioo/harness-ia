@@ -3,6 +3,7 @@
 Índice de las decisiones importantes, una por línea y la más reciente arriba. El detalle (qué se descartó y por qué)
 está en la entrada del registro enlazada. Formato en [bitacora.md](bitacora.md#cómo-se-escribe-esta-bitácora).
 
+- 2026-12-29 · luis · El guardián comprueba la ruta escrita y la real en las herramientas de archivos; en la terminal, límite conocido · un nombre corto de Windows o un enlace se saltaban las protecciones · [entrada](registro/2026-12-29-luis-cambio-0.7.1.md)
 - 2026-12-28 · luis · Este repo se aplica lo que instala en otros: lint, pre-push y CI en Linux y Windows; dependencias de desarrollo solo para el lint, `plugin/` sigue sin ninguna · que se apliquen aquí las reglas que instala en otros proyectos · [entrada](registro/2026-12-28-luis-cambio-lint-pre-push-ci.md)
 - 2026-12-28 · luis · Un ajuste desconocido o mal escrito en `harness.json` bloquea, no solo avisa · ignorado, deja una protección sin efecto sin que nadie lo sepa · [entrada](registro/2026-12-28-luis-cambio-0.7.0.md)
 - 2026-10-28 · luis · El mantenimiento no vale si `HARNESS_MAINTENANCE` aparece en un `settings.json`, y el agente no puede fijarla · Claude Code no dice de dónde viene la variable · [entrada](registro/2026-10-28-luis-cambio-0.6.0.md)

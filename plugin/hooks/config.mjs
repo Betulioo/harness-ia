@@ -1,6 +1,6 @@
 // Configuración del harness en cada proyecto: `.claude/harness.json`, mezclada con los valores por defecto.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import { compilePattern, toolExpression, validateProjectConfig } from "./config-validation.mjs";
 
@@ -113,6 +113,24 @@ function nearestExistingDir(targetPath) {
   let current = path.resolve(targetPath);
   while (!existsSync(current) && path.dirname(current) !== current) current = path.dirname(current);
   return existsSync(current) && statSync(current).isFile() ? path.dirname(current) : current;
+}
+
+const MISSING_FILE_ERRORS = new Set(["ENOENT", "ENOTDIR"]);
+
+/**
+ * Ruta real de un archivo: sin enlaces ni nombres cortos de Windows (`ENV~1` es `.env`). Si aún no existe, la de la
+ * carpeta más cercana que sí, con el resto detrás. Cualquier otro error se lanza: el guardián bloquea si no puede saber
+ * qué archivo es. `native` porque la versión de JavaScript no deshace los nombres cortos.
+ */
+export function resolveRealPath(targetPath) {
+  const absolutePath = path.resolve(targetPath);
+  try {
+    return realpathSync.native(absolutePath);
+  } catch (error) {
+    if (!MISSING_FILE_ERRORS.has(error.code)) throw error;
+    const parentDir = path.dirname(absolutePath);
+    return parentDir === absolutePath ? absolutePath : path.join(resolveRealPath(parentDir), path.basename(absolutePath));
+  }
 }
 
 /**

@@ -156,10 +156,10 @@ Si la persona técnica ya lo ha dejado preparado en el proyecto, al abrirlo en C
 **harness-ia**: acepta y sáltate este paso. Si no, pregúntale a esa persona si tu proyecto **fija la versión** (es
 decir, si pide una concreta) y cuál es.
 
-**Si la fija**, escribe esto, cambiando `0.7.0` por tu número y dejando la `v` delante:
+**Si la fija**, escribe esto, cambiando `0.7.1` por tu número y dejando la `v` delante:
 
 ```powershell
-claude plugin marketplace add Betulioo/harness-ia@v0.7.0
+claude plugin marketplace add Betulioo/harness-ia@v0.7.1
 ```
 
 **Si no la fija**, escribe esto otro:
@@ -282,10 +282,10 @@ Hazlo solo cuando la persona técnica te avise de que hay una versión nueva. **
 
 | Dato | Ejemplo | El tuyo |
 |---|---|---|
-| El número de la versión nueva | `0.7.0` | |
+| El número de la versión nueva | `0.7.1` | |
 | Si tu proyecto **fija la versión** (es decir, si pide una concreta) | Sí | |
 
-En los ejemplos de abajo, cambia `0.7.0` por tu número.
+En los ejemplos de abajo, cambia `0.7.1` por tu número.
 
 ### Paso 1. Decirle a tu ordenador qué versión buscar
 
@@ -305,13 +305,13 @@ Pulsa Ctrl+F y busca `Betulioo/harness-ia`:
 
 - **Si no aparece**, cierra el Bloc de notas sin cambiar nada.
 - **Si aparece y cerca pone `"ref"`** con un número de versión, cambia solo ese número. Tiene que quedar así, con la
-  `v` delante: `"ref": "v0.7.0"`. Guarda y cierra.
+  `v` delante: `"ref": "v0.7.1"`. Guarda y cierra.
 - **Si aparece, pero no hay ningún `"ref"` cerca**, no cambies nada y avisa a la persona técnica.
 
 Después escribe esto, con tu número y con la `v` delante:
 
 ```powershell
-claude plugin marketplace add Betulioo/harness-ia@v0.7.0
+claude plugin marketplace add Betulioo/harness-ia@v0.7.1
 ```
 
 Y comprueba el resultado:
@@ -320,7 +320,7 @@ Y comprueba el resultado:
 claude plugin marketplace list
 ```
 
-En la parte de `harness-ia` tiene que poner `Betulioo/harness-ia@v0.7.0`. Si pone otro número, o ninguno, para y avisa
+En la parte de `harness-ia` tiene que poner `Betulioo/harness-ia@v0.7.1`. Si pone otro número, o ninguno, para y avisa
 a la persona técnica.
 
 ### Paso 2. Actualizar todas las copias
